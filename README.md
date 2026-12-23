@@ -146,13 +146,9 @@ Before the controlled experiment, I ran the original benchmark brief: three mode
 
 All tables, charts and the dashboard are generated from `results/<run_id>/records.jsonl` (one JSON line per answer: model digest, mode, prediction, confidence, latency, tokens, retries, parse status, errors; `null` where a value doesn't exist). The **[full report](docs/REPORT.md)** contains the complete matrix, the paired tests for every model, the calibration table and the confidently wrong answers. The original portfolio summary (RAM / speed / accuracy / weighted overall score) is in the report too.
 
-## Interactive dashboard
+## Results page
 
-`docs/index.html` is a dependency-free static page, published via GitHub Pages from `/docs`. It lets you:
-- filter by model;
-- compare modes: accuracy, end-to-end accuracy, validity, retries, latency and hallucination;
-- explore the mode-effect and calibration charts, with hover details;
-- browse all individual answers, with filters for *wrong*, *confidently wrong*, *invalid format* and *needed a retry*.
+`docs/index.html` is a dependency-free static page, published via GitHub Pages from `/docs`. It shows every model's answers as a marked answer sheet: pick any of the 540 to see the question, the right answer, what the model wrote and how sure it was. Below that are accuracy by format and the confidently wrong answers.
 
 To view it locally, open `docs/index.html` in a browser.
 
