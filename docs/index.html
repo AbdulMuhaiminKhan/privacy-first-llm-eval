@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does asking for JSON make a small AI model worse?</title>
-<meta name="description" content="Three small AI models sat the same 60-question exam three times, once in each answer format. Look through all 540 answers.">
-<meta property="og:title" content="Does asking for JSON make a small AI model worse?">
-<meta property="og:description" content="Three models, 60 questions, three answer formats. Look through all 540 answers.">
+<title>Privacy-first LLM eval: can you beat three AI models?</title>
+<meta name="description" content="Sit the same exam as three small AI models that ran offline on a laptop, then see how they did on all 60 questions.">
+<meta property="og:title" content="Can you beat three AI models in an exam?">
+<meta property="og:description" content="Ten questions, one handbook. Phi-3, Mistral and Gemma 2 answered them offline on a laptop.">
 <meta property="og:image" content="https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/preview.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbd3df">
@@ -16,11 +16,27 @@
 <body>
 <header class="wrap">
   <div class="top"><a class="name" href="./">Privacy-first LLM eval</a><a href="https://github.com/AbdulMuhaiminKhan/privacy-first-llm-eval">Code on GitHub</a></div>
-  <h1>Does asking for JSON make a small AI model worse?</h1>
-  <p class="lead">No. I gave three models the same exam in three answer formats, all on my own laptop. Here are their answer sheets.</p>
+  <h1>Can you beat three AI models in an exam?</h1>
+  <p class="lead">Ten questions about a company I made up. You get the same handbook they had. All three ran on my own laptop, offline.</p>
 </header>
 
 <main class="wrap">
+  <section class="exam" aria-label="The exam">
+    <div class="paper">
+      <div id="desk" aria-live="polite"></div>
+      <div id="tally" class="tally" role="group" aria-label="Marks so far"></div>
+    </div>
+    <div class="book">
+      <h2 id="book-h">The handbook</h2>
+      <div id="handbook" tabindex="0" role="region" aria-labelledby="book-h"></div>
+    </div>
+  </section>
+
+  <section class="ask-json" aria-labelledby="json-h">
+    <h2 id="json-h">What I wanted to find out</h2>
+    <p class="lead">Does asking for JSON make a small AI model worse? No. I gave them all 60 questions in three answer formats. Here are their answer sheets.</p>
+  </section>
+
   <section class="sheet" aria-label="Answer sheet">
     <div class="who">
       <p id="who-label">Candidate</p>
@@ -65,5 +81,6 @@
 <footer class="wrap"><p>Made by <a href="https://abdulmuhaiminkhan.github.io/portfolio/">Abdul Muhaimin Khan</a> in Berlin.</p></footer>
 <script src="data/results.js"></script>
 <script src="page.js"></script>
+<script type="module" src="exam.js"></script>
 </body>
 </html>

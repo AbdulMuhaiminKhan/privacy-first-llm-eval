@@ -10,7 +10,7 @@ A controlled experiment on open-weight models running **fully offline** via Olla
 ![Cost](https://img.shields.io/badge/API%20cost-%240-1baf7a)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-**[See all 540 answers](https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/)** · **[Full report](docs/REPORT.md)** · [Design decisions](docs/DECISIONS.md) · [Privacy verification](docs/PRIVACY.md)
+**[Sit the exam against the models, and see all 540 answers](https://abdulmuhaiminkhan.github.io/privacy-first-llm-eval/)** · **[Full report](docs/REPORT.md)** · [Design decisions](docs/DECISIONS.md) · [Privacy verification](docs/PRIVACY.md)
 
 ![Summary: no accuracy cost from JSON, confidence is a switch, prompt-cache latency trap](docs/assets/hero.png)
 
