@@ -1,6 +1,6 @@
 """Write docs/data/exam.js: the handbook and the ten questions visitors can answer on the results page.
 
-    python scripts/build_exam.py
+python scripts/build_exam.py
 """
 
 import json
