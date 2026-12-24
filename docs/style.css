@@ -24,6 +24,41 @@ h2 { font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.5rem); line-height: 1.08; color
 .name { font-weight: 800; text-decoration: none; }
 .lead { font-size: 1.3125rem; line-height: 1.45; max-width: 56ch; margin: 1.1rem 0 2.25rem; }
 
+/* the exam a visitor can sit: paper on the left, handbook on the right */
+.exam { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); background: var(--paper); }
+.paper { display: grid; grid-template-rows: 1fr auto; gap: 1.5rem; padding: 1.75rem 2rem; min-height: 33rem; }
+.count { color: var(--ink); font-weight: 700; }
+#desk label, #desk h3 { display: block; font-size: 1.625rem; font-weight: 800; letter-spacing: -.025em; line-height: 1.2; margin: .4rem 0 1.1rem; text-wrap: pretty; }
+#desk h3.big { font-size: 2.25rem; color: var(--ink); }
+#desk h3:focus-visible { outline: none; }
+#desk p + p { margin-top: .8rem; }
+#mine { width: 100%; font: 500 1.25rem/1.3 var(--text); color: var(--pencil); background: var(--form-pale); border: 0; border-bottom: 3px solid var(--ink); border-radius: 0; padding: .8rem .9rem; }
+.choices { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+.act, .other { font: 700 1.0625rem/1.2 var(--text); border: 2px solid var(--ink); border-radius: 99px; padding: .85rem 1.4rem; cursor: pointer; }
+.act { color: var(--paper); background: var(--ink); }
+.act:hover { background: var(--pencil); border-color: var(--pencil); }
+.other { color: var(--ink); background: var(--paper); }
+.other:hover { background: var(--form-pale); }
+#desk > .act { margin-top: 1.25rem; }
+.said { margin: 0 0 1.1rem; }
+.said div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: .5rem 0; border-bottom: 1px solid var(--form); }
+.said dt { font-weight: 700; }
+.said .bub { margin-right: .6rem; }
+.said dd { margin: 0; overflow-wrap: anywhere; }
+.tally { border-top: 2px solid var(--ink); padding-top: .9rem; }
+.marks { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 1.6rem; gap: .75rem; align-items: center; height: 1.9rem; }
+.marks:first-child { font-weight: 800; }
+.line { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .3rem; }
+.line .bub { width: 100%; max-width: 1.9rem; }
+.marks b { text-align: right; font-variant-numeric: tabular-nums; }
+.book { display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--form-pale); border-left: 2px solid var(--ink); min-height: 0; }
+.book h2 { font-size: 1.375rem; letter-spacing: -.02em; padding: 1.75rem 1.75rem .75rem; }
+#handbook { height: 0; min-height: 100%; overflow-y: auto; padding: 0 1.75rem 1.5rem; font-size: 1rem; }
+#handbook h4 { position: sticky; top: 0; margin: 1.25rem 0 0; padding: .3rem 0; background: var(--form-pale); font-size: 1.0625rem; font-weight: 800; }
+#handbook p + p, #handbook h4 + p { margin-top: .6rem; }
+#handbook > p:first-child { font-weight: 700; }
+.ask-json { padding-top: 5rem; }
+
 /* a machine-read answer sheet: pink print, pencil marks, timing marks down the side */
 .sheet { position: relative; background: var(--paper); padding: 1.75rem 2rem 2rem 4rem; }
 .sheet::before { content: ""; position: absolute; left: 1.25rem; top: 1.75rem; bottom: 1.75rem; width: 1.25rem; background: repeating-linear-gradient(var(--pencil) 0 6px, transparent 6px 27px); }
@@ -69,10 +104,19 @@ td { font-weight: 800; font-size: 1.5rem; letter-spacing: -.02em; font-variant-n
 footer { padding: 5rem 0 3rem; }
 
 @media (max-width: 900px) {
+  .exam { grid-template-columns: minmax(0, 1fr); }
+  .paper { min-height: 0; }
+  .book { border-left: 0; border-top: 2px solid var(--ink); }
+  #handbook { height: 24rem; min-height: 0; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .split { grid-template-columns: minmax(0, 1fr); padding-top: 3.75rem; }
 }
 @media (max-width: 560px) {
+  .exam { margin-inline: -1.25rem; }
+  .paper { padding: 1.25rem; }
+  #desk label, #desk h3 { font-size: 1.375rem; }
+  .book h2, #handbook { padding-inline: 1.25rem; }
+  .said div { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
   .sheet { margin-inline: -1.25rem; padding: 1.25rem 1.25rem 1.5rem 2.5rem; }
   .sheet::before { left: .75rem; width: .9rem; background: repeating-linear-gradient(var(--pencil) 0 6px, transparent 6px 34px); }
   .grid { grid-template-columns: minmax(0, 1fr); }
